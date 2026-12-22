@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-22T19:08:00-03:00",
+  "products": [
+    {
+      "id": "cel-1",
+      "name": "Smartphone 5G 256GB",
+      "store": "Mercado Livre",
+      "price": 2199,
+      "url": "https://lista.mercadolivre.com.br/"
+    },
+    {
+      "id": "not-1",
+      "name": "Notebook Ultrafino 16GB SSD",
+      "store": "Amazon",
+      "price": 3499,
+      "url": "https://www.amazon.com.br/"
+    },
+    {
+      "id": "tab-1",
+      "name": "Tablet 11\" 128GB Wi-Fi",
+      "store": "Shopee",
+      "price": 1649,
+      "url": "https://shopee.com.br/"
+    },
+    {
+      "id": "pc-1",
+      "name": "Mini PC Desktop 32GB NVMe",
+      "store": "AliExpress",
+      "price": 1890,
+      "url": "https://pt.aliexpress.com/"
+    }
+  ]
+}

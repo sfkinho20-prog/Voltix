@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLTIX — Ofertas, Setup e Patrocínio</title>
+  <meta name="description" content="Catálogo PWA de eletrônicos com patrocínio mensal, Canal VIP e consultoria de setup." />
+  <meta name="theme-color" content="#E63216" />
+  <meta property="og:title" content="VOLTIX" />
+  <meta property="og:description" content="Ofertas selecionadas, patrocínio fixo e consultoria de setup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icon-512.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="./icon-192.png" alt="VOLTIX" width="32" height="32" style="border-radius:8px;" />
+      <span>VOLTIX</span>
+    </div>
+    <div class="actions">
+      <button id="installBtn" class="primary" hidden>Instalar</button>
+      <button onclick="openMonetModal()">Renda Extra</button>
+      <button onclick="openLinksModal()">Links</button>
+      <button onclick="el('savedDialog').showModal()">Salvos (<span id="savedCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="updateBar" class="update-bar" hidden>
+      <span style="font-size:0.88rem;font-weight:700;">Nova versão do VOLTIX disponível.</span>
+      <button id="reloadSwBtn" class="primary">Atualizar agora</button>
+    </div>
+
+    <section class="sponsor-banner">
+      <div>
+        <span class="pill">Patrocinado</span>
+        <h2 id="sponsorTitle" style="font-size:1rem;"></h2>
+        <p id="sponsorText" class="meta" style="margin-top:2px;"></p>
+      </div>
+      <a id="sponsorCta" class="btn primary" href="#" target="_blank" rel="noopener noreferrer nofollow sponsored">Anunciar aqui</a>
+    </section>
+
+    <div class="status-row">
+      <div id="stores" class="filters"></div>
+      <span id="offersUpdated" class="meta"></span>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Buscar eletrônico..." />
+      <select id="sort">
+        <option value="default">Ordenar</option>
+        <option value="asc">Menor preço</option>
+        <option value="desc">Maior preço</option>
+      </select>
+    </div>
+
+    <section id="catalog" class="grid"></section>
+
+    <section class="extra-grid">
+      <div class="box">
+        <span class="pill">Comunidade & Assinatura</span>
+        <h3 style="font-size:1rem;">Canal VIP de Queda de Preço</h3>
+        <p class="meta">Receba alertas antecipados e cupons em grupo fechado ou assinatura.</p>
+        <a id="vipLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">Entrar no Canal VIP</a>
+      </div>
+      <div class="box">
+        <span class="pill">Serviço</span>
+        <h3 style="font-size:1rem;">Consultoria de Setup e Compra</h3>
+        <p class="meta">Atendimento pago para escolher notebook, celular ou PC sem errar.</p>
+        <a id="consultLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">Pedir consultoria</a>
+      </div>
+      <div class="box">
+        <span class="pill">Tráfego Cruzado</span>
+        <h3 style="font-size:1rem;">Pacote Pronto para WhatsApp / Reels</h3>
+        <textarea id="sharePreview" rows="3" readonly></textarea>
+        <button class="primary" onclick="copySharePack()">Copiar mensagem</button>
+      </div>
+    </section>
+
+    <div class="box">
+      <span class="pill">Métricas Locais</span>
+      <p id="metricsSummary" class="meta"></p>
+    </div>
+  </main>
+
+  <footer>
+    <span>VOLTIX PWA v4 — Espaços patrocinados são sinalizados.</span>
+    <div style="display:flex;gap:12px;">
+      <button onclick="el('legalDialog').showModal()">Privacidade & Transparência</button>
+    </div>
+  </footer>
+
+  <dialog id="linksDialog">
+    <div class="modal-head">
+      <h3>Links de afiliado</h3>
+      <button onclick="el('linksDialog').close()">Fechar</button>
+    </div>
+    <div id="linksList" class="modal-list"></div>
+    <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+      <button onclick="clearSavedData()">Apagar salvos</button>
+      <button class="primary" onclick="saveLinks()">Salvar</button>
+    </div>
+  </dialog>
+
+  <dialog id="monetDialog">
+    <div class="modal-head">
+      <h3>Configurar Renda Extra</h3>
+      <button onclick="el('monetDialog').close()">Fechar</button>
+    </div>
+    <div class="modal-list">
+      <input id="sponsorTitleInput" type="text" placeholder="Título do patrocinador" />
+      <input id="sponsorTextInput" type="text" placeholder="Descrição do patrocinador" />
+      <input id="sponsorUrlInput" type="url" placeholder="Link de mídia kit / WhatsApp patrocinador" />
+      <input id="vipUrlInput" type="url" placeholder="Link do Canal VIP / assinatura" />
+      <input id="consultUrlInput" type="url" placeholder="Link da consultoria de setup" />
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button class="primary" onclick="saveMonet()">Salvar</button>
+    </div>
+  </dialog>
+
+  <dialog id="savedDialog">
+    <div class="modal-head">
+      <h3>Salvos</h3>
+      <button onclick="el('savedDialog').close()">Fechar</button>
+    </div>
+    <div id="savedList" class="modal-list"></div>
+  </dialog>
+
+  <dialog id="legalDialog">
+    <div class="modal-head">
+      <h3>Privacidade & Transparência</h3>
+      <button onclick="el('legalDialog').close()">Fechar</button>
+    </div>
+    <div class="modal-list" style="font-size:0.9rem;line-height:1.5;">
+      <p>O VOLTIX armazena favoritos, links configurados e contadores de cliques localmente no navegador (<code>localStorage</code>), sem envio automático de dados pessoais para servidores próprios.</p>
+      <p>Banners e blocos marcados como <strong>Patrocinado</strong> podem representar acordos comerciais diretos. Links externos abrem em nova aba e seguem as políticas de cada destino.</p>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
