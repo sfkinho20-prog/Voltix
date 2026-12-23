@@ -3,17 +3,17 @@
   "products": [
     {
       "id": "cel-1",
-      "name": "Smartphone 5G 256GB",
+      "name": "Moto G77 5G 256GB"
       "store": "Mercado Livre",
       "price": 2199,
-      "url": "https://lista.mercadolivre.com.br/"
+   "url": "https://meli.la/2434enR"
     },
     {
       "id": "not-1",
-      "name": "Notebook Ultrafino 16GB SSD",
+      "name":  "Galaxy Book4 8GB 256GB SSD",
       "store": "Amazon",
-      "price": 3499,
-      "url": "https://www.amazon.com.br/"
+      "price": 3525.24,
+      "url": "https://link.amazon/B0cqCVsHR"
     },
     {
       "id": "tab-1",
